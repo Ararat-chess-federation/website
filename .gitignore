@@ -1,3 +1,4 @@
 strapi-uploads
 strapi-db-data-sql
 nginx/certs/
+scripts/backup.env
