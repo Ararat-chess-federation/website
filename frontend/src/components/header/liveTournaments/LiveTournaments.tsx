@@ -1,6 +1,7 @@
 import getData from "../../../helpers/getData";
 import { use } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import "./LiveTournaments.css";
 import { ITournamentData } from "../../../models/interfaces/tournament";
 
@@ -28,17 +29,19 @@ export default function LiveTournaments() {
 }
 
 function Tournament({ tournament }: { tournament: ITournamentData }) {
+  const t = useTranslations("liveTournaments");
+
   if (!tournament) {
     return null;
   }
 
-  const { image, standings, url } = tournament;
+  const { name, image, standings, url } = tournament;
   return (
     <div key={url} className="live_container">
-      <Image src={image} alt="image" width={100} height={50} />
+      {image && <Image src={image} alt={name ?? ""} width={100} height={50} />}
       <div>
-        <ExternalLink title="Պարտիաներ" url={url} />
-        <ExternalLink title="Մրցաշարային աղյուսակ" url={standings} />
+        <ExternalLink title={t("games")} url={url} />
+        <ExternalLink title={t("standings")} url={standings} />
       </div>
     </div>
   );
