@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
         hostname: "image.lichess1.org",
         port: "",
       },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "1337",
+      },
     ],
   },
    sassOptions: {
