@@ -103,6 +103,9 @@
   },
   "liveTournaments": {
     "games": "Партии",
-    "standings": "Турнирная таблица"
+    "standings": "Турнирная таблица",
+    "liveNow": "Идёт сейчас · {round}",
+    "next": "Далее: {round} · {time}",
+    "nextNoTime": "Далее: {round}"
   }
 }

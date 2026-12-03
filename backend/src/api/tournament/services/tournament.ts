@@ -11,7 +11,13 @@ interface ILichessBroadcast {
     image?: string;
     info?: { standings?: string };
   };
-  rounds: { url: string; finished?: boolean }[];
+  rounds: {
+    name: string;
+    url: string;
+    finished?: boolean;
+    ongoing?: boolean;
+    startsAt?: number;
+  }[];
 }
 
 export default factories.createCoreService(
@@ -59,15 +65,21 @@ async function getTournamentById(id: string) {
     }
 
     const { tour, rounds } = (await res.json()) as ILichessBroadcast;
-    const ongoingRound = rounds?.find((round) => !round.finished);
+    const currentRound = rounds?.find((round) => !round.finished);
 
-    if (!ongoingRound) {
+    if (!currentRound) {
       return null;
     }
 
+    const startsAt = currentRound.startsAt ?? null;
+    const ongoing = currentRound.ongoing === true || (startsAt !== null && startsAt <= Date.now());
+
     return {
       name: tour.name,
-      url: ongoingRound.url,
+      round: currentRound.name,
+      ongoing,
+      startsAt,
+      url: currentRound.url,
       image: tour.image ?? null,
       standings: getStandingsUrl(tour.info?.standings, tour.url),
     };
