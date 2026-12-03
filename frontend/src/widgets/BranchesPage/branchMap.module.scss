@@ -1,0 +1,65 @@
+.wrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 260px;
+  height: 190px;
+  border: 1px solid $lightblue;
+  border-radius: 8px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  background: $secondary;
+}
+
+.link {
+  position: absolute;
+  inset: 0;
+  z-index: 700;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid $pink;
+    outline-offset: -3px;
+  }
+}
+
+.marker {
+  background: none;
+  border: none;
+}
+
+.marker_pin {
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+  background: $primary;
+  border: 3px solid $white;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 3px 8px rgba(26, 17, 70, 0.4);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: $white;
+    border-radius: 50%;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .wrapper {
+    width: 100%;
+    height: 200px;
+  }
+}
