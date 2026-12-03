@@ -58,6 +58,8 @@ export default function BranchMap({ title, latitude, longitude }: IProps) {
             iconAnchor: [16, 42],
           }),
         }).addTo(map);
+
+        map.panBy([0, -16], { animate: false });
       });
 
     const observer = new IntersectionObserver(
@@ -79,17 +81,39 @@ export default function BranchMap({ title, latitude, longitude }: IProps) {
     };
   }, [latitude, longitude]);
 
+  const links = [
+    {
+      name: "Google",
+      app: "Google Maps",
+      href: `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`,
+    },
+    {
+      name: "Yandex",
+      app: "Yandex Maps",
+      href: `https://yandex.com/maps/?rtext=~${latitude},${longitude}&rtt=auto`,
+    },
+  ];
+
   return (
-    <div className={styles.wrapper}>
-      <div ref={containerRef} className={styles.map} />
-      <a
-        className={styles.link}
-        href={`https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${t("directions")}: ${title}`}
-        title={t("directions")}
-      />
+    <div className={styles.container}>
+      <div className={styles.wrapper}>
+        <div ref={containerRef} className={styles.map} />
+        <div className={styles.links}>
+          {links.map(({ name, app, href }) => (
+            <a
+              key={name}
+              className={styles.link}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t("openIn", { app })}
+              aria-label={`${t("openIn", { app })}: ${title}`}
+            >
+              {name}
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
