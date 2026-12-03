@@ -5,6 +5,7 @@ import {
   importArticle,
 } from "./helpers/importArticles";
 import checkUpToDate from "./helpers/isUpToDate";
+import { cleanUnusedMedia } from "./helpers/cleanUnusedMedia";
 
 export default {
   importArticlesFromFB: {
@@ -50,6 +51,18 @@ export default {
     },
     options: {
       rule: process.env.GET_FB_DATA_TIMER,
+    },
+  },
+  cleanUnusedMedia: {
+    task: async () => {
+      try {
+        await cleanUnusedMedia();
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    },
+    options: {
+      rule: process.env.MEDIA_CLEANUP_TIMER,
     },
   },
 };
