@@ -103,6 +103,9 @@
   },
   "liveTournaments": {
     "games": "Games",
-    "standings": "Standings"
+    "standings": "Standings",
+    "liveNow": "Live now · {round}",
+    "next": "Next: {round} · {time}",
+    "nextNoTime": "Next: {round}"
   }
 }
