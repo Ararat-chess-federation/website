@@ -1,5 +1,6 @@
 export interface ITournamentData {
-  image: string;
+  name: string;
+  image: string | null;
   url: string;
   standings: string;
 }

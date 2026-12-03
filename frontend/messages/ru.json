@@ -100,5 +100,9 @@
   },
   "branchesMap": {
     "openIn": "Открыть в {app}"
+  },
+  "liveTournaments": {
+    "games": "Партии",
+    "standings": "Турнирная таблица"
   }
 }
