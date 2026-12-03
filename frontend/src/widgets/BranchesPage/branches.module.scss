@@ -45,6 +45,13 @@
     min-width: 160px;
     min-height: 120px;
   }
+
+  > :last-child {
+    align-self: stretch;
+    height: auto;
+    min-height: 120px;
+    contain: size;
+  }
 }
 
 .empty_line {

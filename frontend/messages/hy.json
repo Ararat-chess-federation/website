@@ -99,6 +99,6 @@
     ]
   },
   "branchesMap": {
-    "directions": "Բացել Google Maps-ում"
+    "openIn": "Բացել {app}-ում"
   }
 }

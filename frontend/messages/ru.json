@@ -99,6 +99,6 @@
     ]
   },
   "branchesMap": {
-    "directions": "Открыть в Google Maps"
+    "openIn": "Открыть в {app}"
   }
 }
