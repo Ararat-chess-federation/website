@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "leaflet": "^1.9.4",
     "next": "^16.4.6",
     "next-intl": "^4.16.1",
     "qs": "^6.17.1",
@@ -19,6 +20,7 @@
     "swiper": "^14.4.0"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.20",
     "@types/node": "^26.6.7",
     "@types/qs": "^6.15.1",
     "@types/react": "^19.3.1",

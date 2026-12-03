@@ -80,6 +80,26 @@
           "localized": false
         }
       }
+    },
+    "latitude": {
+      "type": "float",
+      "min": -90,
+      "max": 90,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "longitude": {
+      "type": "float",
+      "min": -180,
+      "max": 180,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
     }
   }
 }

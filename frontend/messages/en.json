@@ -97,5 +97,8 @@
       "View all available translations",
       "Go to the homepage"
     ]
+  },
+  "branchesMap": {
+    "openIn": "Open in {app}"
   }
 }
