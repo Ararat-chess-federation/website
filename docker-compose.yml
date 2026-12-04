@@ -25,12 +25,13 @@ services:
       - mariadb
   
   mariadb:
-    image: mariadb
+    image: mariadb:13.1
     container_name: araratchessnews-mariadb
     restart: unless-stopped
     volumes:
       - ./strapi-db-data-sql:/var/lib/mysql
     environment:
+      MARIADB_AUTO_UPGRADE: "1"
       MYSQL_ROOT_PASSWORD: strapi
       MYSQL_DATABASE: strapi
       MYSQL_USER: strapi

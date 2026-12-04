@@ -66,7 +66,7 @@ fi
 
 log "Dumping database '$DB_NAME' from container '$DB_CONTAINER'"
 docker exec "$DB_CONTAINER" sh -c \
-  "exec mariadb-dump -uroot -p\"\$MYSQL_ROOT_PASSWORD\" --single-transaction --quick --routines --triggers --databases $DB_NAME" \
+  "exec mariadb-dump -uroot -p\"\$MYSQL_ROOT_PASSWORD\" --single-transaction --quick --triggers --databases $DB_NAME" \
   | gzip > "$WORK_DIR/database.sql.gz"
 
 if ! gzip -dc "$WORK_DIR/database.sql.gz" | tail -n 1 | grep -q "Dump completed"; then

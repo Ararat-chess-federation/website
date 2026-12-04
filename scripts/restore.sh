@@ -113,7 +113,7 @@ fi
 
 log "Saving current database to $SAFETY_DUMP"
 docker exec "$DB_CONTAINER" sh -c \
-  "exec mariadb-dump -uroot -p\"\$MYSQL_ROOT_PASSWORD\" --single-transaction --quick --routines --triggers --databases $DB_NAME" \
+  "exec mariadb-dump -uroot -p\"\$MYSQL_ROOT_PASSWORD\" --single-transaction --quick --triggers --databases $DB_NAME" \
   | gzip > "$SAFETY_DUMP"
 
 if container_exists "$STRAPI_CONTAINER"; then
