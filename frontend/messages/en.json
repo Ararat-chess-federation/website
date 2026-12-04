@@ -97,5 +97,15 @@
       "View all available translations",
       "Go to the homepage"
     ]
+  },
+  "branchesMap": {
+    "openIn": "Open in {app}"
+  },
+  "liveTournaments": {
+    "games": "Games",
+    "standings": "Standings",
+    "liveNow": "Live now · {round}",
+    "next": "Next: {round} · {time}",
+    "nextNoTime": "Next: {round}"
   }
 }

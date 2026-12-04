@@ -15,7 +15,8 @@ export default async function getData<T extends IUrlTypes>({
   sort = "",
   offset = 0,
   limit = 10,
-  locale = "hy"
+  locale = "hy",
+  revalidate = 3600,
 }: IDataParams<T>): Promise<{ data: TypeMapping[T]; meta: IMeta }> {
   const query = qs.stringify(
     {
@@ -36,7 +37,7 @@ export default async function getData<T extends IUrlTypes>({
 
   try {
     const res = await fetch(url, {
-      next: { revalidate: 3600 },
+      next: { revalidate },
     });
 
     if (!res.ok) {

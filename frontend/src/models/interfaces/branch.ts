@@ -7,6 +7,8 @@ export interface IBranch {
   url: string;
   address: string;
   mapUrl: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   title: string;
   createdAt: string;
   updatedAt: string;

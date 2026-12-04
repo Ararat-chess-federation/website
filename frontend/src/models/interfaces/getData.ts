@@ -32,6 +32,7 @@ export interface IDataParams<T extends IUrlTypes> {
   offset?: number;
   limit?: number;
   locale?: TLang;
+  revalidate?: number;
 }
 
 export type TypeMapping = {
