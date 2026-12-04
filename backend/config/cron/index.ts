@@ -1,14 +1,11 @@
 import {
-  getBufferFromUrl,
   getDataFromRSS,
-  getImgFileName,
   getLatestArticle,
   getPostData,
-  saveArticle,
-  saveTempFile,
-  uploadImageFromUrl,
+  importArticle,
 } from "./helpers/importArticles";
 import checkUpToDate from "./helpers/isUpToDate";
+import { cleanUnusedMedia } from "./helpers/cleanUnusedMedia";
 
 export default {
   importArticlesFromFB: {
@@ -24,36 +21,29 @@ export default {
             new Date(latestArticle?.publishDate),
             new Date(post.pubDate[0])
           );
-          const isDataSaved = latestArticle && isUpToDate;
 
-          if (isDataSaved) {
-            console.log("Data is up to date", {
-              latestArticle: latestArticle.publishDate,
-              fbArticle: post.pubDate[0],
-            });
-
+          if (latestArticle && isUpToDate) {
             continue;
           }
 
-          const postData = getPostData(post);
-          if (!postData.articleText) {
-            continue;
+          try {
+            const postData = getPostData(post);
+
+            if (!postData) {
+              continue;
+            }
+
+            const result = await importArticle(postData);
+
+            if (result === "created") {
+              console.log("Added new postData", {
+                title: postData.title,
+                pubDate: postData.date,
+              });
+            }
+          } catch (error) {
+            console.error("Failed to import RSS post:", post.link?.[0], error);
           }
-
-          if (postData.mainImage) {
-            const { buffer, ext } = await getBufferFromUrl(postData.mainImage);
-            const tmpPath = await saveTempFile({ buffer, ext });
-            const imageName = getImgFileName(postData.mainImage);
-            const uploadedImage = await uploadImageFromUrl(tmpPath, ext, imageName);
-
-            postData.mainImage = uploadedImage.id || null;
-          }
-
-          await saveArticle(postData);
-          console.log("Added new postData", {
-            title: postData.title,
-            pubDate: postData.publishDate,
-          });
         }
       } catch (error) {
         console.error("Error:", error);
@@ -61,6 +51,18 @@ export default {
     },
     options: {
       rule: process.env.GET_FB_DATA_TIMER,
+    },
+  },
+  cleanUnusedMedia: {
+    task: async () => {
+      try {
+        await cleanUnusedMedia();
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    },
+    options: {
+      rule: process.env.MEDIA_CLEANUP_TIMER,
     },
   },
 };

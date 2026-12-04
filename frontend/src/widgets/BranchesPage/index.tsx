@@ -6,7 +6,10 @@ import styles from "./branches.module.scss";
 import { IBranch } from "../../models/interfaces/branch";
 import { Header } from "./Header";
 import { ScrollToBranch } from "./ScrollToBranch";
+import BranchMap from "./BranchMap";
 
+const hasCoordinates = (value?: number | null) =>
+  value !== null && value !== undefined && !Number.isNaN(Number(value));
 
 export default async function BranchesPage({ data }: { data: IBranch[] }) {
   return (
@@ -15,7 +18,7 @@ export default async function BranchesPage({ data }: { data: IBranch[] }) {
       <ScrollToBranch />
       <div className={styles.branches_container}>
         {data.map(
-          ({ url, mainImage, title, address, trainers, description }) => {
+          ({ url, mainImage, title, address, trainers, description, latitude, longitude }) => {
             return (
               <div key={url} id={`branch-${url}`} className={styles.branch_card}>
                 <div className={styles.branch_info}>
@@ -25,15 +28,23 @@ export default async function BranchesPage({ data }: { data: IBranch[] }) {
                 </div>
 
                 <div className={styles.branch_details_container}>
-                  <div className={styles.image_container}>
-                    <Img
-                      width={160}
-                      height={120}
-                      src={mainImage}
-                      alt={title}
-                      className={styles.branch_img}
+                  {hasCoordinates(latitude) && hasCoordinates(longitude) ? (
+                    <BranchMap
+                      title={title}
+                      latitude={Number(latitude)}
+                      longitude={Number(longitude)}
                     />
-                  </div>
+                  ) : (
+                    <div className={styles.image_container}>
+                      <Img
+                        width={160}
+                        height={120}
+                        src={mainImage}
+                        alt={title}
+                        className={styles.branch_img}
+                      />
+                    </div>
+                  )}
                   <TrainingScheduleCard
                     trainerData={trainers}
                     scheduleData={description}

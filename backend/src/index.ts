@@ -1,3 +1,6 @@
+import type { Core } from "@strapi/strapi";
+import { registerTelegramPublishHook } from "./utils/telegram";
+
 export default {
   /**
    * An asynchronous register function that runs before
@@ -5,7 +8,9 @@ export default {
    *
    * This gives you an opportunity to extend code.
    */
-  register(/*{ strapi }*/) { },
+  register({ strapi }: { strapi: Core.Strapi }) {
+    registerTelegramPublishHook(strapi);
+  },
 
   /**
    * An asynchronous bootstrap function that runs before
