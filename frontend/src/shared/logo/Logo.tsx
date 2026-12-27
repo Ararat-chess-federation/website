@@ -6,7 +6,7 @@ import NavigationLink from "../../components/NavigationLink";
 export default function Logo({ className }: { className?: string }) {
   return (
     <NavigationLink href="/">
-      <Image src={logo} alt="logo" className={`${styles.logo} ${className}`} priority />
+      <Image src={logo} alt="logo" width={50} height={50} className={`${styles.logo} ${className}`} priority />
     </NavigationLink>
   );
 }
